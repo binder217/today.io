@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>오늘의 안전 포춘쿠키</title>
 
-    <!-- 귀엽고 동글동글한 글씨체 -->
     <link href="https://fonts.googleapis.com/css2?family=Poor+Story&display=swap" rel="stylesheet">
 
     <style>
@@ -57,13 +56,11 @@
             transform: translateY(-3px);
         }
 
-        /* 열리는(펼쳐지는) 애니메이션 */
         @keyframes openCookie {
             0% { opacity: 0; transform: scale(0.7); }
             100% { opacity: 1; transform: scale(1); }
         }
 
-        /* 새로 추가된 박스 (내일 다시 뽑기 문구) */
         .new-box {
             background: white;
             padding: 20px;
@@ -71,11 +68,10 @@
             font-size: 24px;
             border-radius: 10px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            display: none; /* 처음에는 숨겨둠 */
-            animation: openCookie 0.5s ease-out; /* 애니메이션 효과 추가 */
+            display: none; 
+            animation: openCookie 0.5s ease-out;
         }
 
-        /* 보너스 오늘의 운세 박스 (애니메이션: 외각선 확장) */
         @keyframes boxExpand {
             0% {
                 border: 2px solid transparent;
@@ -95,16 +91,15 @@
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
             display: none;
             margin-top: 20px;
-            animation: boxExpand 0.5s ease-out; /* 새로운 애니메이션 적용 */
+            animation: boxExpand 0.5s ease-out; 
         }
 
-        /* 보너스 오늘의 운세 버튼 스타일 */
         #bonusBtn {
-            display: none; /* 처음에는 숨겨둠 */
-            margin-top: 20px; /* 2cm 정도 아래에 위치 */
+            display: none; 
+            margin-top: 20px; 
             position: relative;
-            left: 50%; /* 가로 중앙 정렬 */
-            transform: translateX(-50%); /* 정확한 중앙 정렬 */
+            left: 50%; 
+            transform: translateX(-50%); 
         }
     </style>
 </head>
@@ -119,10 +114,8 @@
 
         <div class="new-box" id="resetBox">내일 다시 뽑아주세요👻 - ̗̀ෆ(˶'ᵕ'˶)ෆ  ̖́-</div>
 
-        <!-- 보너스 오늘의 운세 박스 (애니메이션 적용) -->
         <div class="bonus-box" id="bonusBox"></div>
 
-        <!-- 보너스 오늘의 운세 버튼 -->
         <button class="btn" id="bonusBtn">BONUS 오늘의 운세🌟</button>
     </div>
 
@@ -189,18 +182,18 @@
                 localStorage.setItem("fortuneDate", today);
 
                 document.getElementById("resetBox").style.display = "none";
-                document.getElementById("bonusBtn").style.display = "block"; // 보너스 운세 버튼 나타내기
+                document.getElementById("bonusBtn").style.display = "block"; 
             }
 
             function getBonusFortune() {
-                if (isBonusClicked) return; // 이미 보너스를 확인했다면 더 이상 클릭 불가
+                if (isBonusClicked) return; 
 
                 const bonusFortune = bonusFortunes[Math.floor(Math.random() * bonusFortunes.length)];
                 document.getElementById("bonusBox").innerHTML = bonusFortune;
-                document.getElementById("bonusBox").style.display = "block"; // 보너스 운세 박스 표시
+                document.getElementById("bonusBox").style.display = "block"; 
 
-                isBonusClicked = true; // 보너스 운세를 한 번만 보여주기 위해 상태 변경
-                document.getElementById("bonusBtn").style.display = "none"; // 버튼 숨기기
+                isBonusClicked = true; 
+                document.getElementById("bonusBtn").style.display = "none"; 
             }
 
             document.getElementById('fortuneBtn').addEventListener('click', getFortune);
