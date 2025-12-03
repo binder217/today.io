@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오늘의 안전 포춘쿠키</title>
+
+    <!-- 귀엽고 동글동글한 글씨체 -->
+    <link href="https://fonts.googleapis.com/css2?family=Poor+Story&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poor Story', cursive;
+            background: linear-gradient(to bottom, #ffeeb0, #ffb89a);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 60px; 
+            width: 80%;
+            max-width: 900px;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .box {
+            background: #fff9f0;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: #ff7fa7;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* 열리는(펼쳐지는) 애니메이션 */
+        @keyframes openCookie {
+            0% { opacity: 0; transform: scale(0.7); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* 새로 추가된 박스 (내일 다시 뽑기 문구) */
+        .new-box {
+            background: white;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: none; /* 처음에는 숨겨둠 */
+            animation: openCookie 0.5s ease-out; /* 애니메이션 효과 추가 */
+        }
+
+        /* 보너스 오늘의 운세 박스 (애니메이션: 외각선 확장) */
+        @keyframes boxExpand {
+            0% {
+                border: 2px solid transparent;
+                padding: 20px;
+            }
+            100% {
+                border: 2px solid #ff7fa7;
+                padding: 20px;
+            }
+        }
+
+        .bonus-box {
+            background: white;
+            padding: 20px;
+            font-size: 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+            margin-top: 20px;
+            animation: boxExpand 0.5s ease-out; /* 새로운 애니메이션 적용 */
+        }
+
+        /* 보너스 오늘의 운세 버튼 스타일 */
+        #bonusBtn {
+            display: none; /* 처음에는 숨겨둠 */
+            margin-top: 20px; /* 2cm 정도 아래에 위치 */
+            position: relative;
+            left: 50%; /* 가로 중앙 정렬 */
+            transform: translateX(-50%); /* 정확한 중앙 정렬 */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🥠 오늘의 안전 포춘쿠키 🥠</h1>
+
+        <div class="box" id="fortuneBox">버튼을 눌러 운세를 확인하세요!</div>
+
+        <button class="btn" id="fortuneBtn">운세 확인 🍪</button>
+
+        <div class="new-box" id="resetBox">내일 다시 뽑아주세요👻 - ̗̀ෆ(˶'ᵕ'˶)ෆ  ̖́-</div>
+
+        <!-- 보너스 오늘의 운세 박스 (애니메이션 적용) -->
+        <div class="bonus-box" id="bonusBox"></div>
+
+        <!-- 보너스 오늘의 운세 버튼 -->
+        <button class="btn" id="bonusBtn">BONUS 오늘의 운세🌟</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fortunes = [
+                "✨ 안전모 끈을 한번 더 조여주세요.<br><br>작은 습관이 큰 사고를 막아요!",
+                "🔥 소화기 위치, 오늘 한 번 점검해보면 어떨까요?<br><br>당신의 빠른 확인이 누군가의 생명을 지켜요.",
+                "🦺 작업 전 PPE 착용 여부 꼭 체크!<br><br>준비된 사람에게 안전은 더 가까이 옵니다.",
+                "👟 바닥 상태 점검 완료? 미끄럼 사고는 늘 갑자기 찾아옵니다.",
+                "⚠️ 주의 표지판을 무시하지 않는 하루!<br><br>안전은 디테일에서 시작돼요.",
+                "🔌 전기 콘센트 과부하 주의!<br><br>오늘은 문어발 배선 정리를 해보는 날입니다.",
+                "🧪 MSDS 한 번만 더 확인해도 사고 확률이 훅 내려가요.",
+                "🚧 작업구역 접근 전, 위험요인 체크!<br><br>체크리스트는 당신의 방패입니다.",
+                "📦 무거운 물건은 허리가 아니라 다리로!<br><br>허리 지키면 일상도 지켜져요.",
+                "🧤 장갑 착용은 선택이 아니라 필수!<br><br>오늘도 안전한 손으로 안전한 하루를 만드세요.",
+                "👀 주변 동료의 안전도 함께 살피는 당신, 오늘의 안전운 최고입니다!",
+                "🪜 사다리 사용할 때는 각도 75도!<br><br>기억하는 사람에게 행운이 찾아옵니다.",
+                "🧯 비상구 체크 완료? 당신은 이미 안전 리더!",
+                "🛞 운전 전 3초 멈춤, 후진은 반드시 확인!<br><br>안전 운전은 평온한 하루를 가져다줘요.",
+                "🧹 정리정돈이 안전의 첫걸음! 마음까지 가벼워져요.",
+                "💡 조도(밝기) 점검은 작업 능률과 안전을 함께 올립니다.",
+                "🧵 작업복은 단정히!<br><br>끼임 사고 예방은 작은 디테일에서 시작됩니다.",
+                "☘️ 오늘은 평소보다 위험요인 1개 더 찾는 날!<br><br>세심함이 행운을 부릅니다.",
+                "🛡️ 안전수칙을 지키는 당신에게 안전의 수호신이 함께합니다.<br><br>오늘도 무사고!",
+                "🎁 당첨!<br><br>안전보건실(행정동 410호)로 오셔서<br><br>화면을 보여주시면 선물이 기다리고 있어요!"
+            ];
+
+            const bonusFortunes = [
+                "행복의 가장 큰 위해 요소는 남과 비교하는 것입니다. 비교하지 마세요. 당신은 소중합니다.",
+                "책임감이 강해 부담을 느끼겠지만 주변의 신뢰를 받고 있습니다. 다른 방면에서 보답이 올 겁니다.",
+                "당신의 몫은 당신이 정합니다. 현재 가진 걸 바꾸고 싶다면 먼저 행동해야 합니다.",
+                "침묵을 지키는 것이 옳을 때가 있습니다. 흔들리지 마세요.",
+                "오늘 행운의 색은 파란색입니다. 쿨한 모습이 행운을 가져다줍니다.",
+                "주변의 소중한 사람들에게 사랑한다고 말해보세요.",
+                "그동안 모르고 있었던 재능이 발현되는 날입니다. 새로운 일도 두려워 마세요.",
+                "과거에 얽매이지 마세요. 그 모든 경험은 지나간 일일뿐, 미래는 오직 당신의 손에 달려 있습니다.",
+                "삶이 피폐하다고 느끼는 것은 당신을 위한 시간을 만들어야 한다는 뜻입니다.",
+                "즐기는 자를 이길 수 있는 사람은 없다고 했습니다. 즐거운 방법을 찾아보세요.",
+                "함께 일하는 사람을 관찰해 보세요. 웃고 있지만 힘들 수 있습니다. 손 내밀어 함께 가세요.",
+                "주변의 시선이나 평가에 흔들리지 마세요. 그들의 생각이 당신을 정의할 수 없습니다.",
+                "행운은 없지만, 커피는 언제나 있습니다. 커피 한 잔이면 오늘도 살아갑니다.",
+                "이 순간에도 뭔가를 놓치고 있을 수도 있습니다. 하지만 지금 중요한 건 편안한 소파입니다.",
+                "하루를 시작하려면, 일단 침대에서 나오는 게 먼저입니다. 그다음은... 생각 좀 해볼게요.",
+                "세상에서 제일 어려운 일: 일어나서 출근 준비하기. 그 후엔 모든 게 쉬워집니다.",
+                "오늘은 가족과의 시간을 가지며 가족의 소중함을 느껴보세요.",
+                "오늘 할 일을 내일로 미루면 내일의 부담은 2배가 아닌 제곱이 됩니다."
+            ];
+
+            let isBonusClicked = false;
+
+            function getFortune() {
+                const today = new Date().toISOString().slice(0, 10);  
+                const savedDate = localStorage.getItem("fortuneDate");
+
+                if (savedDate === today) {
+                    document.getElementById("resetBox").style.display = "block";
+                    return;
+                }
+
+                const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+                document.getElementById("fortuneBox").innerHTML = fortune;
+
+                localStorage.setItem("fortuneDate", today);
+
+                document.getElementById("resetBox").style.display = "none";
+                document.getElementById("bonusBtn").style.display = "block"; // 보너스 운세 버튼 나타내기
+            }
+
+            function getBonusFortune() {
+                if (isBonusClicked) return; // 이미 보너스를 확인했다면 더 이상 클릭 불가
+
+                const bonusFortune = bonusFortunes[Math.floor(Math.random() * bonusFortunes.length)];
+                document.getElementById("bonusBox").innerHTML = bonusFortune;
+                document.getElementById("bonusBox").style.display = "block"; // 보너스 운세 박스 표시
+
+                isBonusClicked = true; // 보너스 운세를 한 번만 보여주기 위해 상태 변경
+                document.getElementById("bonusBtn").style.display = "none"; // 버튼 숨기기
+            }
+
+            document.getElementById('fortuneBtn').addEventListener('click', getFortune);
+            document.getElementById('bonusBtn').addEventListener('click', getBonusFortune);
+        });
+    </script>
+</body>
+</html>
